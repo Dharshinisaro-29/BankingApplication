@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Online Banking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>SecureBank</h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Dashboard</a>
+            <a href="#">Transactions</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h1>Welcome to SecureBank</h1>
+        <p>Your money, your control.</p>
+
+        <section class="balance-card">
+            <h3>Account Balance</h3>
+            <h1 id="balance">₹10,000</h1>
+        </section>
+
+        <section class="actions">
+            <div class="action-card">
+                <h3>Deposit Money</h3>
+                <input type="number" id="depositAmount"
+                    placeholder="Enter amount">
+                <button onclick="deposit()">Deposit</button>
+            </div>
+
+            <div class="action-card">
+                <h3>Withdraw Money</h3>
+                <input type="number" id="withdrawAmount"
+                    placeholder="Enter amount">
+                <button onclick="withdraw()">Withdraw</button>
+            </div>
+        </section>
+
+        <section class="transactions">
+            <h2>Transaction History</h2>
+            <ul id="transactionList">
+                <li>Account opened - ₹10,000</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SecureBank. Demo Application.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
