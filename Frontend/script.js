@@ -1,58 +1,98 @@
 
-let balance = 10000;
+const API_URL = "";
 
-function updateBalance() {
-    document.getElementById("balance").innerText =
-        "₹" + balance.toLocaleString("en-IN");
+// Get balance from backend
+async function updateBalance() {
+    try {
+        const response = await fetch(`${API_URL}/api/balance`);
+        const data = await response.json();
+
+        document.getElementById("balance").innerText =
+            "₹" + data.balance.toLocaleString("en-IN");
+
+    } catch (error) {
+        alert("Unable to connect to backend");
+    }
 }
 
-function deposit() {
-    let amount = Number(
+// Deposit money
+async function deposit() {
+    const amount = Number(
         document.getElementById("depositAmount").value
     );
 
-    if (amount <= 0 || !Number.isFinite(amount)) {
+    if (!Number.isFinite(amount) || amount <= 0) {
         alert("Please enter a valid amount");
         return;
     }
 
-    balance += amount;
+    try {
+        const response = await fetch(`${API_URL}/api/deposit`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ amount })
+        });
 
-    updateBalance();
+        const data = await response.json();
 
-    addTransaction("Deposited", amount);
+        if (!response.ok) {
+            alert(data.message);
+            return;
+        }
 
-    document.getElementById("depositAmount").value = "";
+        updateBalance();
+        addTransaction("Deposited", amount);
+
+        document.getElementById("depositAmount").value = "";
+
+    } catch (error) {
+        alert("Unable to connect to backend");
+    }
 }
 
-function withdraw() {
-    let amount = Number(
+// Withdraw money
+async function withdraw() {
+    const amount = Number(
         document.getElementById("withdrawAmount").value
     );
 
-    if (amount <= 0 || !Number.isFinite(amount)) {
+    if (!Number.isFinite(amount) || amount <= 0) {
         alert("Please enter a valid amount");
         return;
     }
 
-    if (amount > balance) {
-        alert("Insufficient balance!");
-        return;
+    try {
+        const response = await fetch(`${API_URL}/api/withdraw`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ amount })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message);
+            return;
+        }
+
+        updateBalance();
+        addTransaction("Withdrawn", amount);
+
+        document.getElementById("withdrawAmount").value = "";
+
+    } catch (error) {
+        alert("Unable to connect to backend");
     }
-
-    balance -= amount;
-
-    updateBalance();
-
-    addTransaction("Withdrawn", amount);
-
-    document.getElementById("withdrawAmount").value = "";
 }
 
+// Display transactions
 function addTransaction(type, amount) {
-    let list = document.getElementById("transactionList");
-
-    let item = document.createElement("li");
+    const list = document.getElementById("transactionList");
+    const item = document.createElement("li");
 
     item.innerText =
         type + " - ₹" + amount.toLocaleString("en-IN");
@@ -60,4 +100,5 @@ function addTransaction(type, amount) {
     list.prepend(item);
 }
 
+// Load initial balance
 updateBalance();
