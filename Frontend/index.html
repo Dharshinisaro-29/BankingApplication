@@ -10,53 +10,116 @@
 <body>
 
     <header>
-        <h2>SecureBank</h2>
+        <div class="logo">
+            <span class="bank-icon">▥</span>
+            <h2>Secure<span>Bank</span></h2>
+        </div>
+
         <nav>
-            <a href="#">Home</a>
-            <a href="#">Dashboard</a>
-            <a href="#">Transactions</a>
+            <a href="#" class="active">⌂ Home</a>
+            <a href="#dashboard">▦ Dashboard</a>
+            <a href="#transactions">⇄ Transactions</a>
         </nav>
+
+        <div class="user-info">
+            <span class="user-icon">●</span>
+            <span>Welcome Back!</span>
+        </div>
     </header>
 
-    <main class="container">
+    <main class="container" id="dashboard">
 
-        <h1>Welcome to SecureBank</h1>
-        <p>Your money, your control.</p>
+        <section class="welcome-section">
+            <h1>Welcome to <span>SecureBank</span></h1>
+            <p>Your money, your control.</p>
+        </section>
 
         <section class="balance-card">
-            <h3>Account Balance</h3>
-            <h1 id="balance">₹10,000</h1>
+
+            <div class="wallet-icon">▣</div>
+
+            <div class="balance-info">
+                <h3>Available Account Balance</h3>
+                <h1 id="balance">₹10,000</h1>
+            </div>
+
+            <div class="security-info">
+                <span class="shield-icon">✓</span>
+                <div>
+                    <h3>Secure &amp; Trusted</h3>
+                    <p>Banking for You</p>
+                </div>
+            </div>
+
         </section>
 
         <section class="actions">
+
             <div class="action-card">
-                <h3>Deposit Money</h3>
-                <input type="number" id="depositAmount"
-                    placeholder="Enter amount">
-                <button onclick="deposit()">Deposit</button>
+                <div class="action-heading">
+                    <span class="action-icon deposit-icon">↓</span>
+                    <div>
+                        <h3>Deposit Money</h3>
+                        <p>Add money to your account</p>
+                    </div>
+                </div>
+
+                <input
+                    type="number"
+                    id="depositAmount"
+                    placeholder="₹  Enter deposit amount"
+                    min="1"
+                >
+
+                <button onclick="deposit()">
+                    ↑ &nbsp; Deposit Money
+                </button>
             </div>
 
             <div class="action-card">
-                <h3>Withdraw Money</h3>
-                <input type="number" id="withdrawAmount"
-                    placeholder="Enter amount">
-                <button onclick="withdraw()">Withdraw</button>
+                <div class="action-heading">
+                    <span class="action-icon withdraw-icon">↑</span>
+                    <div>
+                        <h3>Withdraw Money</h3>
+                        <p>Take money from your account</p>
+                    </div>
+                </div>
+
+                <input
+                    type="number"
+                    id="withdrawAmount"
+                    placeholder="₹  Enter withdrawal amount"
+                    min="1"
+                >
+
+                <button onclick="withdraw()">
+                    ↓ &nbsp; Withdraw Money
+                </button>
             </div>
+
         </section>
 
-        <section class="transactions">
-            <h2>Transaction History</h2>
+        <section class="transactions" id="transactions">
+
+            <div class="transaction-heading">
+                <h2>◷ &nbsp; Recent Transactions</h2>
+                <span class="view-all">View All →</span>
+            </div>
+
             <ul id="transactionList">
                 <li>Account opened - ₹10,000</li>
             </ul>
+
         </section>
 
     </main>
 
     <footer>
-        <p>© 2026 SecureBank. Demo Application.</p>
+        <p>♢ &nbsp; © 2026 SecureBank. All rights reserved.</p>
+        <p>Safe &nbsp; • &nbsp; Secure &nbsp; • &nbsp; Reliable</p>
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
