@@ -1,2 +1,12 @@
 node_modules/
 .env
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+awscliv2.zip
+aws/
+
+# Ansible
+*.retry

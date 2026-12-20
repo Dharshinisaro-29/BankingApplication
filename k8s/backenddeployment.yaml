@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: backend
-          image: dharshini299/banking-backend:v1
+          image: dharshini299/banking-backend:v2
           ports:
             - containerPort: 5000

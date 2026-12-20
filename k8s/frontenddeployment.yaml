@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: dharshini299/banking-frontend:v2
+          image: dharshini299/banking-frontend:v3
           ports:
             - containerPort: 80
